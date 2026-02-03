@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Star ✨</title>
+
+<style>
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at bottom, #020111, #000000);
+}
+
+/* Title */
+
+.title {
+  position: absolute;
+  top: 20px;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 22px;
+  letter-spacing: 1px;
+  z-index: 10;
+}
+
+/* Stars */
+
+.star {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px white;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+/* Popup Message */
+
+.popup {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 20px 25px;
+  border-radius: 15px;
+  color: white;
+  text-align: center;
+  font-size: 18px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+  display: none;
+  z-index: 100;
+}
+
+/* Floating Hearts */
+
+.heart {
+  position: absolute;
+  bottom: -10px;
+  color: pink;
+  font-size: 18px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">Tap the Stars ⭐ Something Magical Awaits You</div>
+<div class="popup" id="popup"></div>
+
+<script>
+
+// First Click Birthday Message 🎂
+
+const birthdayMessage = "Happy Birthday My Love 🎂💖 You are the most beautiful part of my life!";
+
+// Other Romantic Messages ❤️
+
+const otherMessages = [
+  "You are my brightest star ✨",
+  "My heart beats only for you ❤️",
+  "Every moment with you is magic 💫",
+  "I’m lucky to have you in my life 🌹",
+  "You make my world beautiful 🌍",
+  "I love you more than words can say 💖"
+];
+
+let firstClick = true;
+
+// Create Stars
+
+const starCount = 35;
+
+for (let i = 0; i < starCount; i++) {
+  const star = document.createElement("div");
+  star.classList.add("star");
+
+  star.style.left = Math.random() * window.innerWidth + "px";
+  star.style.top = Math.random() * window.innerHeight + "px";
+
+  star.addEventListener("click", showMessage);
+
+  document.body.appendChild(star);
+}
+
+// Show Message Logic
+
+function showMessage() {
+
+  const popup = document.getElementById("popup");
+
+  let message;
+
+  if (firstClick) {
+    message = birthdayMessage;
+    firstClick = false;
+  } else {
+    message = otherMessages[Math.floor(Math.random() * otherMessages.length)];
+  }
+
+  popup.innerText = message;
+  popup.style.display = "block";
+
+  setTimeout(() => {
+    popup.style.display = "none";
+  }, 3500);
+
+  createHeart();
+}
+
+// Floating Hearts Effect
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.fontSize = Math.random() * 15 + 15 + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+</script>
+
+</body>
+</html>
